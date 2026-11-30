@@ -19,12 +19,11 @@ async function generateArchetypeResult(
   const prompt = buildArchetypePrompt(scenario, archetypeId);
 
   const response = await ai.models.generateContent({
-    model: "gemini-3.1-pro-preview",
+    model: "gemini-4-neon",
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     config: {
       systemInstruction: SYSTEM_PROMPT,
-      thinkingConfig: { thinkingBudget: 8000 },
-      temperature: 0.7,
+      thinkingConfig: { thinkingLevel: "high" },
     },
   });
 
@@ -71,13 +70,12 @@ async function generateDesignBrief(
   const prompt = buildDesignBriefPrompt(scenario, resultsJson);
 
   const response = await ai.models.generateContent({
-    model: "gemini-3.1-pro-preview",
+    model: "gemini-4-neon",
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     config: {
       systemInstruction:
         "You are a senior UX researcher writing a design brief for engineering handoff. Be precise, direct, and immediately actionable. Return plain text only.",
-      thinkingConfig: { thinkingBudget: 4000 },
-      temperature: 0.5,
+      thinkingConfig: { thinkingLevel: "medium" },
     },
   });
 
